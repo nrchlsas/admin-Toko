@@ -1,0 +1,31 @@
+<%- include('../partials/header') %>
+<section class="card">
+  <h2>Input Pembelian</h2>
+  <% if (error) { %>
+  <div class="alert"><%= error %></div>
+  <% } %>
+  <form method="POST" action="/admin/purchase" class="form">
+    <label>
+      Produk
+      <select name="product_id" required>
+        <option value="">--Pilih Produk--</option>
+        <% products.forEach(p => { %>
+        <option value="<%= p.id %>"><%= p.name %> (<%= p.sku %>)</option>
+        <% }) %>
+      </select>
+    </label>
+    <label>
+      Jumlah
+      <input type="number" name="quantity" min="1" required />
+    </label>
+    <label>
+      Nama Pelanggan (opsional)
+      <input type="text" name="customer_name" />
+    </label>
+    <div class="actions">
+      <button class="btn" type="submit">Simpan</button>
+      <a class="btn btn-secondary" href="/admin">Batal</a>
+    </div>
+  </form>
+</section>
+<%- include('../partials/footer') %>

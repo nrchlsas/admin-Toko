@@ -1,0 +1,48 @@
+<%- include('../partials/header') %>
+<section class="card">
+  <h2>Daftar Pembelian</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Tanggal</th>
+        <th>Produk</th>
+        <th>Jumlah</th>
+        <th>Total</th>
+        <th>Pelanggan</th>
+        <th>Status</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% purchases.forEach(u => { %>
+        <tr>
+          <td><%= u.id %></td>
+          <td><%= new Date(u.created_at + 'Z').toLocaleString('id-ID') %></td>
+          <td><%= u.product_name %> (<%= u.product_sku %>)</td>
+          <td><%= u.quantity %></td>
+          <td>Rp <%= u.total_price.toLocaleString('id-ID') %></td>
+          <td><%= u.customer_name || '-' %></td>
+          <td>
+            <% if (u.status === 'ACTIVE') { %>
+              <span class="badge badge-active">AKTIF</span>
+            <% } else { %>
+              <span class="badge badge-cancelled">DIBATALKAN</span>
+            <% } %>
+          </td>
+          <td>
+            <% if (u.status === 'ACTIVE') { %>
+              <form method="POST" action="/admin/purchases/<%= u.id %>/cancel" onsubmit="return confirm('Batalkan pembelian ini?')">
+                <button class="btn btn-danger" type="submit">Batalkan</button>
+              </form>
+            <% } else { %>
+              -
+            <% } %>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</section>
+<%- include('../partials/footer') %>
+

@@ -1,0 +1,42 @@
+:root {
+  --bg: #0f172a;
+  --surface: #111827;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --primary: #22c55e;
+  --danger: #ef4444;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; background: var(--bg); color: var(--text); }
+
+.topbar { display:flex; align-items:center; justify-content:space-between; padding: 16px 24px; background: var(--surface); border-bottom: 1px solid #1f2937; }
+.topbar nav a { color: var(--text); text-decoration: none; margin-right: 16px; }
+.topbar nav a:hover { color: var(--primary); }
+
+.container { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+.card { background: var(--surface); border: 1px solid #1f2937; border-radius: 12px; padding: 16px; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+th, td { border-bottom: 1px solid #1f2937; padding: 8px 12px; text-align: left; }
+th { color: var(--muted); font-weight: 600; }
+
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.btn { display: inline-block; padding: 8px 12px; border-radius: 8px; background: var(--primary); color: #052e17; font-weight: 600; text-decoration: none; border: none; cursor: pointer; }
+.btn:hover { filter: brightness(1.1); }
+.btn-secondary { background: #64748b; color: #0b1220; }
+.btn-danger { background: var(--danger); color: #fff; }
+
+.form { display: grid; gap: 12px; }
+.form label { display: grid; gap: 6px; }
+.form input, .form select { padding: 8px 10px; border-radius: 8px; border: 1px solid #1f2937; background: #0b1220; color: var(--text); }
+.actions { display:flex; gap: 8px; }
+
+.alert { background: #3f1d1d; padding: 8px 12px; border-radius: 8px; border: 1px solid #7f1d1d; color: #fecaca; }
+
+.badge { padding: 2px 8px; border-radius: 999px; font-size: 12px; }
+.badge-active { background: #14532d; color: #bbf7d0; }
+.badge-cancelled { background: #7f1d1d; color: #fecaca; }
+
+.footer { text-align: center; color: var(--muted); padding: 24px; }
+

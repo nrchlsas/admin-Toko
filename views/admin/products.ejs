@@ -1,0 +1,27 @@
+<%- include('../partials/header') %>
+<section class="card">
+  <h2>Produk & Stok</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>SKU</th>
+        <th>Nama</th>
+        <th>Harga</th>
+        <th>Stok</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% products.forEach(p => { %>
+      <tr>
+        <td><%= p.id %></td>
+        <td><%= p.sku %></td>
+        <td><%= p.name %></td>
+        <td>Rp <%= p.price.toLocaleString('id-ID') %></td>
+        <td><%= p.quantity %></td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</section>
+<%- include('../partials/footer') %>
